@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Protocol</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+    <div class="brand">Task<span>Protocol</span></div>
+    <div id="current-date" class="date-display"></div> <div class="xp-container">
+        </div>
+</header>
+    <div class="cyber-overlay"></div>
+    
+    <div class="app-container">
+        <header>
+            <div class="brand">Task<span>Protocol</span></div>
+            <div class="xp-container">
+                <div class="level-info">LVL <span id="lvl-count">1</span></div>
+                <div class="progress-bar"><div id="xp-fill"></div></div>
+                <div class="xp-text"><span id="current-xp">0</span> / 100 XP</div>
+            </div>
+        </header>
+
+        <section class="input-section glass">
+            <div class="input-group">
+                <input type="text" id="taskInput" placeholder="Initialize new task...">
+                <select id="categorySelect">
+                    <option value="General">General</option>
+                    <option value="Coding">Coding</option>
+                    <option value="Gaming">Gaming</option>
+                    <option value="Study">Study</option>
+                </select>
+                <input type="date" id="dateInput">
+                <button id="addBtn">EXECUTE</button>
+            </div>
+        </section>
+
+        <nav class="filters">
+            <button class="filter-btn active" data-filter="all">ALL</button>
+            <button class="filter-btn" data-filter="active">ACTIVE</button>
+            <button class="filter-btn" data-filter="completed">COMPLETED</button>
+        </nav>
+
+        <ul id="taskList" class="drag-container"></ul>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
