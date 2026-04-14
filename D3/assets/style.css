@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=Oxanium:wght@300;500;800&display=swap');
+
+:root {
+    --neon-cyan: #00f3ff;
+    --neon-pink: #ff00ff;
+    --neon-purple: #bc13fe;
+    --bg-black: #020204;
+    --glass-bg: rgba(10, 10, 15, 0.7);
+    --border-glow: rgba(0, 243, 255, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Oxanium', sans-serif;
+}
+
+body {
+    background: var(--bg-black);
+    background-image: 
+        radial-gradient(circle at 50% 50%, #1a0b2e 0%, #020204 100%);
+    color: #e0e0e0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* CRT Scanline Effect */
+body::before {
+    content: " ";
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+    background-size: 100% 3px, 3px 100%;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 550px;
+    z-index: 10;
+}
+
+/* Header & Brand */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.brand {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: 5px;
+    color: #fff;
+    text-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-cyan);
+}
+
+.brand span {
+    color: var(--neon-pink);
+    text-shadow: 0 0 10px var(--neon-pink);
+}
+
+/* XP System Glow */
+.xp-container {
+    background: var(--glass-bg);
+    padding: 15px;
+    border-radius: 5px;
+    border: 1px solid var(--border-glow);
+    margin-top: 15px;
+    clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%);
+}
+
+.progress-bar {
+    height: 6px;
+    background: #111;
+    border: 1px solid #333;
+    margin: 10px 0;
+}
+
+#xp-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+    box-shadow: 0 0 15px var(--neon-cyan);
+    transition: width 0.6s ease;
+}
+
+/* Input Section - Futuristic Command Line */
+.input-section {
+    background: var(--glass-bg);
+    padding: 20px;
+    border: 1px solid var(--border-glow);
+    box-shadow: inset 0 0 15px rgba(0, 243, 255, 0.1);
+    margin-bottom: 20px;
+}
+
+.input-group {
+    display: grid;
+    grid-template-columns: 1fr 120px;
+    gap: 10px;
+}
+
+input, select {
+    background: rgba(0,0,0,0.5);
+    border: 1px solid #444;
+    color: var(--neon-cyan);
+    padding: 10px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 10px var(--neon-cyan);
+}
+
+#addBtn {
+    grid-column: span 2;
+    background: transparent;
+    border: 1px solid var(--neon-pink);
+    color: var(--neon-pink);
+    padding: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+#addBtn:hover {
+    background: var(--neon-pink);
+    color: black;
+    box-shadow: 0 0 20px var(--neon-pink);
+}
+
+/* Task List Items */
+li {
+    background: rgba(20, 20, 25, 0.8);
+    margin-bottom: 15px;
+    padding: 15px;
+    border-left: 5px solid var(--neon-purple);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    backdrop-filter: blur(5px);
+}
+
+li:hover {
+    transform: translateX(10px);
+    box-shadow: -5px 0 15px var(--neon-purple);
+}
+
+.task-text {
+    font-size: 1.1rem;
+    color: #fff;
+}
+
+.completed {
+    border-left-color: #444;
+    opacity: 0.5;
+}
+
+.tag {
+    font-size: 0.6rem;
+    background: rgba(0,0,0,0.5);
+    padding: 3px 7px;
+    border: 1px solid;
+    border-radius: 3px;
+}
+
+.tag-coding { border-color: var(--neon-cyan); color: var(--neon-cyan); }
+.tag-study { border-color: var(--neon-pink); color: var(--neon-pink); }
+
+.date-display {
+    font-size: 0.9rem;
+    color: var(--neon-cyan);
+    letter-spacing: 2px;
+    margin-top: 5px;
+    text-transform: uppercase;
+    opacity: 0.8;
+}
+
+.days-left {
+    font-size: 0.75rem;
+    padding: 2px 5px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    color: var(--neon-cyan);
+}
+
+.overdue {
+    color: var(--neon-red) !important;
+    text-shadow: 0 0 5px var(--neon-red);
+}
